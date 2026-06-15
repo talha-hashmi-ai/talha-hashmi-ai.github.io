@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talha Hashmi — AI Automation Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:           #0A0A0F;
+      --surface:      #111118;
+      --border:       #1E1E2E;
+      --accent:       #6C63FF;
+      --accent-glow:  rgba(108, 99, 255, 0.15);
+      --text:         #E2E2F0;
+      --muted:        #6B6B8A;
+      --tag-bg:       #1A1A2E;
+      --white:        #FFFFFF;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Space Grotesk', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; }
+    a { color: inherit; text-decoration: none; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 16px 0; background: rgba(10,10,15,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    nav .container { display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--accent); letter-spacing: 0.05em; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { font-size: 14px; color: var(--muted); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+
+    /* LAYOUT */
+    .container { max-width: 900px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+    section { padding: 80px 0; }
+    .divider { height: 1px; background: var(--border); }
+
+    /* HERO */
+    .hero { padding-top: 160px; padding-bottom: 100px; position: relative; }
+    .hero-glow { position: absolute; top: 100px; right: -100px; width: 500px; height: 500px; background: radial-gradient(circle, rgba(108,99,255,0.08) 0%, transparent 70%); pointer-events: none; }
+    .hero-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--accent); letter-spacing: 0.1em; margin-bottom: 24px; display: flex; align-items: center; gap: 12px; }
+    .hero-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--accent); }
+    .hero h1 { font-size: clamp(40px, 6vw, 72px); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 24px; }
+    .hero h1 .name-highlight { background: linear-gradient(135deg, var(--accent) 0%, #A78BFA 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-desc { font-size: 18px; color: var(--muted); max-width: 520px; margin-bottom: 48px; line-height: 1.7; }
+    .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; background: var(--accent); color: var(--white); border-radius: 8px; font-weight: 600; font-size: 15px; transition: opacity 0.2s, transform 0.2s; }
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+    .btn-outline { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; border: 1px solid var(--border); color: var(--text); border-radius: 8px; font-weight: 500; font-size: 15px; transition: border-color 0.2s, background 0.2s; }
+    .btn-outline:hover { border-color: var(--accent); background: var(--accent-glow); }
+
+    /* SECTION HEADERS */
+    .section-label { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 12px; }
+    .section-title { font-size: clamp(28px, 4vw, 40px); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 48px; }
+
+    /* STACK */
+    .stack-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+    .stack-item { display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; font-size: 14px; font-weight: 500; transition: border-color 0.2s, background 0.2s; }
+    .stack-item:hover { border-color: var(--accent); background: var(--accent-glow); }
+    .stack-icon { font-size: 20px; flex-shrink: 0; }
+
+    /* PROJECTS */
+    .projects-grid { display: grid; gap: 24px; }
+    .project-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px; transition: border-color 0.2s, transform 0.2s; position: relative; overflow: hidden; }
+    .project-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), #A78BFA); opacity: 0; transition: opacity 0.2s; }
+    .project-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .project-card:hover::before { opacity: 1; }
+    .project-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 16px; gap: 16px; }
+    .project-emoji { font-size: 32px; line-height: 1; }
+    .project-links { display: flex; gap: 12px; }
+    .project-link { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 6px; transition: color 0.2s, border-color 0.2s; }
+    .project-link:hover { color: var(--accent); border-color: var(--accent); }
+    .project-title { font-size: 22px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.01em; }
+    .project-desc { color: var(--muted); font-size: 15px; line-height: 1.7; margin-bottom: 20px; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 4px 10px; background: var(--tag-bg); border: 1px solid var(--border); border-radius: 4px; color: var(--muted); }
+
+    /* SOCIAL */
+    .social-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .social-card { display: flex; align-items: center; gap: 16px; padding: 20px 24px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; transition: border-color 0.2s, background 0.2s, transform 0.2s; }
+    .social-card:hover { border-color: var(--accent); background: var(--accent-glow); transform: translateY(-2px); }
+    .social-icon { width: 44px; height: 44px; border-radius: 10px; background: var(--tag-bg); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+    .social-info { flex: 1; }
+    .social-name { font-weight: 600; font-size: 15px; margin-bottom: 2px; }
+    .social-handle { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
+    .social-arrow { color: var(--muted); font-size: 18px; transition: transform 0.2s, color 0.2s; }
+    .social-card:hover .social-arrow { transform: translateX(4px); color: var(--accent); }
+
+    /* FOOTER */
+    footer { padding: 40px 0; border-top: 1px solid var(--border); text-align: center; }
+    footer p { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--muted); }
+    footer span { color: var(--accent); }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .hero { padding-top: 120px; }
+      .hero-cta { flex-direction: column; }
+      .btn-primary, .btn-outline { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container">
+      <span class="nav-logo">talha-hashmi-ai</span>
+      <ul class="nav-links">
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#connect">Connect</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="container">
+      <p class="hero-eyebrow">AI Automation Engineer</p>
+      <h1>I'm <span class="name-highlight">Talha Hashmi</span>.<br/>I build workflows<br/>that think.</h1>
+      <p class="hero-desc">I design and build intelligent automation systems using n8n, OpenAI, and modern APIs — eliminating manual work and scaling business operations. Based in Pakistan, working remotely worldwide.</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn-primary">View Projects →</a>
+        <a href="#connect" class="btn-outline">Let's Connect</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="stack">
+    <div class="container">
+      <p class="section-label">// tech stack</p>
+      <h2 class="section-title">What I build with</h2>
+      <div class="stack-grid">
+        <div class="stack-item"><span class="stack-icon">⚙️</span> n8n</div>
+        <div class="stack-item"><span class="stack-icon">🤖</span> OpenAI GPT-4o-mini</div>
+        <div class="stack-item"><span class="stack-icon">♊</span> Google Gemini</div>
+        <div class="stack-item"><span class="stack-icon">🔍</span> Apollo.io</div>
+        <div class="stack-item"><span class="stack-icon">💬</span> WhatsApp Cloud API</div>
+        <div class="stack-item"><span class="stack-icon">🗄️</span> Supabase</div>
+        <div class="stack-item"><span class="stack-icon">📊</span> Google Sheets</div>
+        <div class="stack-item"><span class="stack-icon">🐳</span> Docker</div>
+        <div class="stack-item"><span class="stack-icon">📧</span> Gmail API</div>
+        <div class="stack-item"><span class="stack-icon">🔗</span> RAG Pipelines</div>
+        <div class="stack-item"><span class="stack-icon">🪝</span> Webhooks</div>
+        <div class="stack-item"><span class="stack-icon">☁️</span> REST APIs</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="projects">
+    <div class="container">
+      <p class="section-label">// portfolio</p>
+      <h2 class="section-title">Projects I've built</h2>
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <div class="project-header">
+            <span class="project-emoji">🤖</span>
+            <div class="project-links">
+              <a href="https://github.com/talha-hashmi-ai/ai-lead-generation-pipeline" target="_blank" class="project-link">↗ GitHub</a>
+            </div>
+          </div>
+          <h3 class="project-title">AI Lead Generation Pipeline</h3>
+          <p class="project-desc">Fully automated B2B outreach system. Pulls contacts from Apollo.io, filters duplicates via Google Sheets, generates personalized cold emails using GPT-4o-mini, logs every lead, and sends via Gmail — all without manual work.</p>
+          <div class="project-tags">
+            <span class="tag">n8n</span>
+            <span class="tag">OpenAI</span>
+            <span class="tag">Apollo.io</span>
+            <span class="tag">Gmail</span>
+            <span class="tag">Google Sheets</span>
+            <span class="tag">Docker</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <span class="project-emoji">🦷</span>
+            <div class="project-links">
+              <a href="https://github.com/talha-hashmi-ai" target="_blank" class="project-link">↗ GitHub</a>
+            </div>
+          </div>
+          <h3 class="project-title">DentaBot — Dental Clinic WhatsApp Bot</h3>
+          <p class="project-desc">AI-powered WhatsApp automation for dental clinics. Handles appointment booking, patient FAQs, and intelligent routing — all through WhatsApp. Built with Meta WhatsApp Cloud API, n8n, and Google Sheets as a lightweight backend.</p>
+          <div class="project-tags">
+            <span class="tag">n8n</span>
+            <span class="tag">WhatsApp API</span>
+            <span class="tag">Google Gemini</span>
+            <span class="tag">Google Sheets</span>
+            <span class="tag">Webhooks</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <span class="project-emoji">🍽️</span>
+            <div class="project-links">
+              <a href="https://github.com/talha-hashmi-ai" target="_blank" class="project-link">↗ GitHub</a>
+            </div>
+          </div>
+          <h3 class="project-title">RezBot — Restaurant WhatsApp Automation</h3>
+          <p class="project-desc">Automated restaurant order and reservation management via WhatsApp. Customers interact naturally with the bot to place orders, book tables, and get menu information — all handled automatically without staff intervention.</p>
+          <div class="project-tags">
+            <span class="tag">n8n</span>
+            <span class="tag">WhatsApp API</span>
+            <span class="tag">Google Gemini</span>
+            <span class="tag">Google Sheets</span>
+            <span class="tag">RAG Pipeline</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="connect">
+    <div class="container">
+      <p class="section-label">// connect</p>
+      <h2 class="section-title">Let's work together</h2>
+      <div class="social-grid">
+
+        <a href="https://linkedin.com/in/talha-hashmi-ai" target="_blank" class="social-card">
+          <div class="social-icon">💼</div>
+          <div class="social-info">
+            <p class="social-name">LinkedIn</p>
+            <p class="social-handle">talha-hashmi-ai</p>
+          </div>
+          <span class="social-arrow">→</span>
+        </a>
+
+        <a href="https://github.com/talha-hashmi-ai" target="_blank" class="social-card">
+          <div class="social-icon">🐙</div>
+          <div class="social-info">
+            <p class="social-name">GitHub</p>
+            <p class="social-handle">talha-hashmi-ai</p>
+          </div>
+          <span class="social-arrow">→</span>
+        </a>
+
+        <a href="https://himalayas.app/@talhahashmi" target="_blank" class="social-card">
+          <div class="social-icon">🏔️</div>
+          <div class="social-info">
+            <p class="social-name">Himalayas</p>
+            <p class="social-handle">@talhahashmi</p>
+          </div>
+          <span class="social-arrow">→</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>Built by <span>Talha Hashmi</span> · AI Automation Engineer · Pakistan 🇵🇰</p>
+    </div>
+  </footer>
+
+</body>
+</html>
